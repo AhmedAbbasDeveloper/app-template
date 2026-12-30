@@ -185,6 +185,9 @@ importers:
 
   .:
     devDependencies:
+      actionlint:
+        specifier: aqua:rhysd/actionlint@1.7.12
+        version: aqua:rhysd/actionlint@1.7.12
       gh-actions-lock:
         specifier: aqua:github/gh-actions-lock@0.5.1
         version: aqua:github/gh-actions-lock@0.5.1
@@ -194,8 +197,87 @@ importers:
       prettier:
         specifier: 3.10.3
         version: 3.10.3
+      shellcheck:
+        specifier: aqua:koalaman/shellcheck@0.12.0
+        version: aqua:koalaman/shellcheck@0.12.0
+      zizmor:
+        specifier: aqua:zizmorcore/zizmor@1.34.0
+        version: aqua:zizmorcore/zizmor@1.34.0
 
 packages:
+
+  actionlint@aqua:rhysd/actionlint@1.7.12:
+    resolution:
+      type: variations
+      variants:
+        - resolution:
+            archive: tarball
+            bin:
+              actionlint: actionlint
+            integrity: sha256-isqNuW8blHcPGw1ytt3cseu4EjyzcSUwsIzDh7NJo9g=
+            type: binary
+            url: https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          targets:
+            - cpu: x64
+              os: linux
+            - cpu: x64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tarball
+            bin:
+              actionlint: actionlint
+            integrity: sha256-Ml6XG2upv6UEZy4pvpPCSYHuscB1dtcw6ffIgFr/8MY=
+            type: binary
+            url: https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_arm64.tar.gz
+          targets:
+            - cpu: arm64
+              os: linux
+            - cpu: arm64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tarball
+            bin:
+              actionlint: actionlint
+            integrity: sha256-W0TDvCJVEVybaeMO/A/s30mP22PF1Y4XCE/V8WMkxkQ=
+            type: binary
+            url: https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_darwin_amd64.tar.gz
+          targets:
+            - cpu: x64
+              os: darwin
+        - resolution:
+            archive: tarball
+            bin:
+              actionlint: actionlint
+            integrity: sha256-q6nO0t7o0n/syj3H/rGn+aUsrvoetG8ycepmtuDmlT8=
+            type: binary
+            url: https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_darwin_arm64.tar.gz
+          targets:
+            - cpu: arm64
+              os: darwin
+        - resolution:
+            archive: zip
+            bin:
+              actionlint: actionlint.exe
+            integrity: sha256-bnJBtR5oF+pqBHaT2Ob+0TsxgZyaDdbFpybhWS0i9uk=
+            type: binary
+            url: https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_windows_amd64.zip
+          targets:
+            - cpu: x64
+              os: win32
+        - resolution:
+            archive: zip
+            bin:
+              actionlint: actionlint.exe
+            integrity: sha256-ytz36k7+OmhyiJOBNkPOvhGF5bHUvluWJF9lyaTV6kE=
+            type: binary
+            url: https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_windows_arm64.zip
+          targets:
+            - cpu: arm64
+              os: win32
+    version: 1.7.12
+    hasBin: true
 
   gh-actions-lock@aqua:github/gh-actions-lock@0.5.1:
     resolution:
@@ -407,10 +489,140 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
+  shellcheck@aqua:koalaman/shellcheck@0.12.0:
+    resolution:
+      type: variations
+      variants:
+        - resolution:
+            archive: tar.xz
+            bin:
+              shellcheck: shellcheck
+            integrity: sha256-KIJ5cNQWb1gykYKgWT9QbqVLQONPGEFP9DOSuv+dx1Q=
+            type: binary
+            url: https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz
+          targets:
+            - cpu: x64
+              os: linux
+            - cpu: x64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tar.xz
+            bin:
+              shellcheck: shellcheck
+            integrity: sha256-zh2Fg6WIwQZa/GgI7i2AdG1GMigyMoHmJTALPF3zVJE=
+            type: binary
+            url: https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.aarch64.tar.xz
+          targets:
+            - cpu: arm64
+              os: linux
+            - cpu: arm64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tar.xz
+            bin:
+              shellcheck: shellcheck
+            integrity: sha256-MbkPdHn/Iz5hLlowuBIL0WGUvHRT6d/b7EAyiteRhQo=
+            type: binary
+            url: https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.x86_64.tar.xz
+          targets:
+            - cpu: x64
+              os: darwin
+        - resolution:
+            archive: tar.xz
+            bin:
+              shellcheck: shellcheck
+            integrity: sha256-TqnOaD6yozUPuHlAFhsMLBXl2Y3/P0EIYEAcnJZkwRo=
+            type: binary
+            url: https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz
+          targets:
+            - cpu: arm64
+              os: darwin
+        - resolution:
+            archive: zip
+            bin:
+              shellcheck: shellcheck.exe
+            integrity: sha256-Qsm5b0/ooGbCiVryjrbd/JXMkOwX0LfduM7UAjdBhQc=
+            type: binary
+            url: https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.zip
+          targets:
+            - cpu: x64
+              os: win32
+            - cpu: arm64
+              os: win32
+    version: 0.12.0
+    hasBin: true
+
+  zizmor@aqua:zizmorcore/zizmor@1.34.0:
+    resolution:
+      type: variations
+      variants:
+        - resolution:
+            archive: tarball
+            bin:
+              zizmor: zizmor
+            integrity: sha256-AAM/CByzJZejtlwesSfUY/ouo6Vo/z8MCgt+60wP7VA=
+            type: binary
+            url: https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-x86_64-unknown-linux-gnu.tar.gz
+          targets:
+            - cpu: x64
+              os: linux
+        - resolution:
+            archive: tarball
+            bin:
+              zizmor: zizmor
+            integrity: sha256-wVC2lPrmKg5/VD36wN2z0mYqIBbTlI5ft8FawoIS918=
+            type: binary
+            url: https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-aarch64-unknown-linux-gnu.tar.gz
+          targets:
+            - cpu: arm64
+              os: linux
+        - resolution:
+            archive: tarball
+            bin:
+              zizmor: zizmor
+            integrity: sha256-rJi2RGvDv31H+XdBT/svSmH4cL/NbcJkqFn5a5WJI+A=
+            type: binary
+            url: https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-x86_64-apple-darwin.tar.gz
+          targets:
+            - cpu: x64
+              os: darwin
+        - resolution:
+            archive: tarball
+            bin:
+              zizmor: zizmor
+            integrity: sha256-EZANDVQiSBuJkTZ+lK5JUfNRBglI47qM1ddDbGvIrg0=
+            type: binary
+            url: https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-aarch64-apple-darwin.tar.gz
+          targets:
+            - cpu: arm64
+              os: darwin
+        - resolution:
+            archive: zip
+            bin:
+              zizmor: zizmor.exe
+            integrity: sha256-yAWIyzqeK6vXUfjrCvKVKx5ni2Y601sOdaZwQlFLdro=
+            type: binary
+            url: https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-x86_64-pc-windows-msvc.zip
+          targets:
+            - cpu: x64
+              os: win32
+            - cpu: arm64
+              os: win32
+    version: 1.34.0
+    hasBin: true
+
 snapshots:
+
+  actionlint@aqua:rhysd/actionlint@1.7.12: {}
 
   gh-actions-lock@aqua:github/gh-actions-lock@0.5.1: {}
 
   node@runtime:26.15.1: {}
 
   prettier@3.10.3: {}
+
+  shellcheck@aqua:koalaman/shellcheck@0.12.0: {}
+
+  zizmor@aqua:zizmorcore/zizmor@1.34.0: {}
