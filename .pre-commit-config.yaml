@@ -1,0 +1,19 @@
+repos:
+  - repo: local
+    hooks:
+      - id: check-format
+        name: Check formatting
+        entry: pnpm exec prettier --check --ignore-unknown --
+        language: unsupported
+        types: [text]
+      - id: check-workflows
+        name: Check workflows
+        entry: pnpm run check:workflows
+        language: unsupported
+        files: ^[.]github/workflows/.*[.]ya?ml$
+      - id: check-actions-lock
+        name: Check GitHub Actions lockfile
+        entry: pnpm run check:actions-lock
+        language: unsupported
+        always_run: true
+        pass_filenames: false

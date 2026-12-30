@@ -194,6 +194,9 @@ importers:
       node:
         specifier: runtime:26.15.1
         version: runtime:26.15.1
+      prek:
+        specifier: aqua:j178/prek@0.6.2
+        version: aqua:j178/prek@0.6.2
       prettier:
         specifier: 3.10.3
         version: 3.10.3
@@ -484,6 +487,79 @@ packages:
     version: 26.15.1
     hasBin: true
 
+  prek@aqua:j178/prek@0.6.2:
+    resolution:
+      type: variations
+      variants:
+        - resolution:
+            archive: tarball
+            bin:
+              prek: prek
+            integrity: sha256-UVPmlEz0Do3ycrDNwOc40MKvj9AKsBgvG45JfBXQ240=
+            type: binary
+            url: https://github.com/j178/prek/releases/download/v0.6.2/prek-x86_64-unknown-linux-musl.tar.gz
+          targets:
+            - cpu: x64
+              os: linux
+            - cpu: x64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tarball
+            bin:
+              prek: prek
+            integrity: sha256-MIHMhP3T5rd0VkyGber5rBge+wf3LNUH34HjtgemSdY=
+            type: binary
+            url: https://github.com/j178/prek/releases/download/v0.6.2/prek-aarch64-unknown-linux-musl.tar.gz
+          targets:
+            - cpu: arm64
+              os: linux
+            - cpu: arm64
+              os: linux
+              libc: musl
+        - resolution:
+            archive: tarball
+            bin:
+              prek: prek
+            integrity: sha256-sby71iZicegFTgZ1rWbXBlohiyqKon49RxlsFq/domQ=
+            type: binary
+            url: https://github.com/j178/prek/releases/download/v0.6.2/prek-x86_64-apple-darwin.tar.gz
+          targets:
+            - cpu: x64
+              os: darwin
+        - resolution:
+            archive: tarball
+            bin:
+              prek: prek
+            integrity: sha256-geGdiJawh4YIQ3PzeoUYHfmXLH8MyO1O/R9wNOP2S8U=
+            type: binary
+            url: https://github.com/j178/prek/releases/download/v0.6.2/prek-aarch64-apple-darwin.tar.gz
+          targets:
+            - cpu: arm64
+              os: darwin
+        - resolution:
+            archive: zip
+            bin:
+              prek: prek.exe
+            integrity: sha256-bjrx4TyTiKPej6HK9bwqI9vko/iqgInCpJKrIdGkeh8=
+            type: binary
+            url: https://github.com/j178/prek/releases/download/v0.6.2/prek-x86_64-pc-windows-msvc.zip
+          targets:
+            - cpu: x64
+              os: win32
+        - resolution:
+            archive: zip
+            bin:
+              prek: prek.exe
+            integrity: sha256-Jxvj1CRzF1QYbzsrcJPigmEJcwY7gJJgrc8uTSFJthY=
+            type: binary
+            url: https://github.com/j178/prek/releases/download/v0.6.2/prek-aarch64-pc-windows-msvc.zip
+          targets:
+            - cpu: arm64
+              os: win32
+    version: 0.6.2
+    hasBin: true
+
   prettier@3.10.3:
     resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
@@ -620,6 +696,8 @@ snapshots:
   gh-actions-lock@aqua:github/gh-actions-lock@0.5.1: {}
 
   node@runtime:26.15.1: {}
+
+  prek@aqua:j178/prek@0.6.2: {}
 
   prettier@3.10.3: {}
 
