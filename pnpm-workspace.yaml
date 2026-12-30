@@ -1,0 +1,8 @@
+pmOnFail: download
+verifyDepsBeforeRun: error
+engineStrict: true
+frozenLockfile: true
+saveExact: true
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+ignoreScripts: true
