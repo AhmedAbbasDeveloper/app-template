@@ -5,9 +5,16 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/dependency-review.yml':
         - 'actions/dependency-review-action@v5.0.1'
+    '.github/workflows/pr-title.yml':
+        - 'amannn/action-semantic-pull-request@v6.1.5'
 dependencies:
     'actions/dependency-review-action@v5.0.1':
         ref: 'v5.0.1'
         commit: 'sha1-bbc44d14a204704ccc493733616cd1e93a0321ec'
         owner_id: 44036562
         repo_id: 476372928
+    'amannn/action-semantic-pull-request@v6.1.5':
+        ref: 'v6.1.5'
+        commit: 'sha1-b0fd9c20aede61f407aa35cbbc880859a51ceac5'
+        owner_id: 4038316
+        repo_id: 220418983
