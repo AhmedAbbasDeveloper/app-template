@@ -17,4 +17,5 @@ Run `pnpm install` after cloning, pulling changes or switching branches.
 
 ## Development
 
-Run `pnpm run check` to verify the GitHub Actions lockfile.
+- `pnpm run check` reports problems without editing files.
+- `pnpm run format` applies formatting.
