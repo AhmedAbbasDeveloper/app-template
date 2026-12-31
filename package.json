@@ -1,6 +1,7 @@
 {
   "name": "app-template",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@12.31.0",
   "engines": {
     "pnpm": "12.31.0"
@@ -13,7 +14,7 @@
     }
   },
   "scripts": {
-    "check": "pnpm run --sequential '/^check:/'",
+    "check": "pnpm run --sequential '/^check:/' && pnpm test",
     "check:actions-lock": "gh-actions-lock --verify-local",
     "check:format": "prettier --check .",
     "check:workflows": "./node_modules/.bin/shellcheck --version > /dev/null && actionlint -pyflakes=",
@@ -21,14 +22,26 @@
     "check:hook-config": "prek validate-config .pre-commit-config.yaml",
     "format": "prettier --write .",
     "hooks:install": "prek install --scope repo --hook-command 'pnpm exec prek'",
-    "hooks:uninstall": "prek uninstall --scope repo"
+    "hooks:uninstall": "prek uninstall --scope repo",
+    "check:types": "tsc",
+    "check:lint": "eslint --max-warnings 0 .",
+    "test": "vitest run --no-allowOnly --expect.requireAssertions"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@tsconfig/bases": "1.0.31",
+    "@types/node": "26.6.12",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "@vitest/eslint-plugin": "1.6.30",
     "actionlint": "aqua:rhysd/actionlint@1.7.12",
+    "eslint": "10.17.0",
     "gh-actions-lock": "aqua:github/gh-actions-lock@0.5.1",
     "prek": "aqua:j178/prek@0.6.2",
     "prettier": "3.10.3",
     "shellcheck": "aqua:koalaman/shellcheck@0.12.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2",
     "zizmor": "aqua:zizmorcore/zizmor@1.34.0"
   }
 }
