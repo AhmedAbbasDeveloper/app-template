@@ -2,7 +2,7 @@
 
 An opinionated template for building independent TypeScript applications.
 
-Currently under development. Only the development environment is available.
+Currently under development. The first example calculates workshop reservation prices.
 
 ## Prerequisites
 
@@ -19,5 +19,6 @@ Run `pnpm run hooks:install` once per clone to check staged changes before each 
 
 ## Development
 
-- `pnpm run check` reports problems without editing files.
+- `pnpm test` runs the test suite.
+- `pnpm run check` runs all checks and tests without editing files.
 - `pnpm run format` applies formatting.

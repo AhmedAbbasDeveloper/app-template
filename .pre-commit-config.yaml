@@ -6,6 +6,11 @@ repos:
         entry: pnpm exec prettier --check --ignore-unknown --
         language: unsupported
         types: [text]
+      - id: check-lint
+        name: Lint TypeScript
+        entry: pnpm exec eslint --max-warnings 0 --
+        language: unsupported
+        files: "[.]ts$"
       - id: check-workflows
         name: Check workflows
         entry: pnpm run check:workflows
