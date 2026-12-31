@@ -15,6 +15,8 @@ Currently under development. Only the development environment is available.
 
 Run `pnpm install` after cloning, pulling changes or switching branches.
 
+Run `pnpm run hooks:install` once per clone to check staged changes before each commit.
+
 ## Development
 
 - `pnpm run check` reports problems without editing files.
