@@ -14,9 +14,12 @@
   },
   "scripts": {
     "check": "pnpm run --sequential '/^check:/'",
-    "check:actions-lock": "gh-actions-lock --verify-local"
+    "check:actions-lock": "gh-actions-lock --verify-local",
+    "check:format": "prettier --check .",
+    "format": "prettier --write ."
   },
   "devDependencies": {
-    "gh-actions-lock": "aqua:github/gh-actions-lock@0.5.1"
+    "gh-actions-lock": "aqua:github/gh-actions-lock@0.5.1",
+    "prettier": "3.10.3"
   }
 }
