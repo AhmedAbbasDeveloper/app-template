@@ -2,7 +2,7 @@
 
 An opinionated template for building independent TypeScript applications.
 
-Currently under development. The first example calculates workshop reservation prices.
+Currently under development. The workshop example quotes prices and checks availability for groups of 1–10 without reserving places.
 
 ## Prerequisites
 
