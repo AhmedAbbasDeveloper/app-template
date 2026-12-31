@@ -16,10 +16,15 @@
     "check": "pnpm run --sequential '/^check:/'",
     "check:actions-lock": "gh-actions-lock --verify-local",
     "check:format": "prettier --check .",
+    "check:workflows": "./node_modules/.bin/shellcheck --version > /dev/null && actionlint -pyflakes=",
+    "check:workflow-security": "zizmor --offline --no-ignores --strict-collection --pedantic --min-severity medium .github/workflows",
     "format": "prettier --write ."
   },
   "devDependencies": {
+    "actionlint": "aqua:rhysd/actionlint@1.7.12",
     "gh-actions-lock": "aqua:github/gh-actions-lock@0.5.1",
-    "prettier": "3.10.3"
+    "prettier": "3.10.3",
+    "shellcheck": "aqua:koalaman/shellcheck@0.12.0",
+    "zizmor": "aqua:zizmorcore/zizmor@1.34.0"
   }
 }
