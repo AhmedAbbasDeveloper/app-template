@@ -42,6 +42,24 @@ export default defineConfig(
     },
   },
   {
+    files: ["src/modules/**/*.ts"],
+    ignores: [
+      "src/modules/*/index.ts",
+      "src/modules/*/{application,domain}/**",
+      "**/*.{test,spec}.ts",
+    ],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Program",
+          message:
+            "Place module code in domain/ or application/. Use index.ts for public exports.",
+        },
+      ],
+    },
+  },
+  {
     files: ["**/*.test.ts", "**/*.spec.ts"],
     extends: [vitest.configs.recommended],
     rules: {
